@@ -1,0 +1,70 @@
+{{- $pageurl := .Permalink }}
+{{- $title := .Title }}
+{{- $shareButtons := .Param "ShareButtons" }}
+{{- $custom := false }}
+{{- with $shareButtons }}{{ $custom = true }}{{ end }}
+{{- $.Scratch.Set "tags" "" }}
+{{- with .Params.Tags }}
+  {{- $hashtags := newScratch }}
+  {{- range . }}{{ $hashtags.Add "tags" (slice (replaceRE "(\\s)" "" .)) }}{{ end }}
+  {{- $.Scratch.Set "tags" (delimit ($hashtags.Get "tags") ",") }}
+{{- end }}
+
+<ul class="share-buttons">
+  {{- if (or (cond $custom (in $shareButtons "x") true) (cond $custom (in $shareButtons "twitter") true)) }}
+  <li>
+    <a target="_blank" rel="noopener noreferrer" aria-label="Share {{ $title | plainify }} on X"
+      href="https://x.com/intent/tweet/?text={{ $title }}&amp;url={{ $pageurl }}&amp;hashtags={{ $.Scratch.Get "tags" }}">
+      <i class="fa-brands fa-twitter" aria-hidden="true"></i>
+    </a>
+  </li>
+  {{- end }}
+  {{- if (cond $custom (in $shareButtons "linkedin") true) }}
+  <li>
+    <a target="_blank" rel="noopener noreferrer" aria-label="Share {{ $title | plainify }} on LinkedIn"
+      href="https://www.linkedin.com/shareArticle?mini=true&amp;url={{ $pageurl }}&amp;title={{ $title }}&amp;summary={{ $title }}&amp;source={{ $pageurl }}">
+      <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+    </a>
+  </li>
+  {{- end }}
+  {{- if (cond $custom (in $shareButtons "reddit") true) }}
+  <li>
+    <a target="_blank" rel="noopener noreferrer" aria-label="Share {{ $title | plainify }} on Reddit"
+      href="https://reddit.com/submit?url={{ $pageurl }}&amp;title={{ $title }}">
+      <i class="fa-brands fa-reddit" aria-hidden="true"></i>
+    </a>
+  </li>
+  {{- end }}
+  {{- if (cond $custom (in $shareButtons "facebook") true) }}
+  <li>
+    <a target="_blank" rel="noopener noreferrer" aria-label="Share {{ $title | plainify }} on Facebook"
+      href="https://facebook.com/sharer/sharer.php?u={{ $pageurl }}">
+      <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+    </a>
+  </li>
+  {{- end }}
+  {{- if (cond $custom (in $shareButtons "whatsapp") true) }}
+  <li>
+    <a target="_blank" rel="noopener noreferrer" aria-label="Share {{ $title | plainify }} on WhatsApp"
+      href="https://api.whatsapp.com/send?text={{ $title }}%20-%20{{ $pageurl }}">
+      <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+    </a>
+  </li>
+  {{- end }}
+  {{- if (cond $custom (in $shareButtons "telegram") true) }}
+  <li>
+    <a target="_blank" rel="noopener noreferrer" aria-label="Share {{ $title | plainify }} on Telegram"
+      href="https://telegram.me/share/url?text={{ $title }}&amp;url={{ $pageurl }}">
+      <i class="fa-brands fa-telegram" aria-hidden="true"></i>
+    </a>
+  </li>
+  {{- end }}
+  {{- if (cond $custom (in $shareButtons "ycombinator") true) }}
+  <li>
+    <a target="_blank" rel="noopener noreferrer" aria-label="Share {{ $title | plainify }} on Hacker News"
+      href="https://news.ycombinator.com/submitlink?t={{ $title }}&amp;u={{ $pageurl }}">
+      <i class="fa-brands fa-hacker-news" aria-hidden="true"></i>
+    </a>
+  </li>
+  {{- end }}
+</ul>

@@ -1,0 +1,75 @@
+:root {
+    --theme: #fafafa;
+    --entry: #ffffff;
+    --primary: #18181b;
+    --secondary: #71717a;
+    --tertiary: #e4e4e7;
+    --content: #27272a;
+    --code-bg: #f4f4f5;
+    --code-block-bg: #18181b;
+    --border: #e4e4e7;
+    --brand: #112f2c;
+    --accent: #f37420;
+    --accent-readable: #b94700;
+}
+
+:root[data-theme="dark"] {
+    --theme: #09090b;
+    --entry: #18181b;
+    --primary: #fafafa;
+    --secondary: #a1a1aa;
+    --tertiary: #27272a;
+    --content: #e4e4e7;
+    --code-bg: #27272a;
+    --code-block-bg: #18181b;
+    --border: #27272a;
+    --brand: #79b8ae;
+    --accent: #ff914d;
+    --accent-readable: #ff9f62;
+}
+
+body {
+    font-family: "Geist Mono", monospace;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Geist", sans-serif;
+    color: var(--brand);
+}
+
+.post-content a,
+.entry-content a,
+.menu .active {
+    color: var(--brand);
+}
+
+.post-content a:hover,
+.entry-content a:hover,
+.footer a:hover,
+.menu a:hover,
+.share-buttons a:hover {
+    color: var(--accent-readable);
+}
+
+:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+}
+
+.share-buttons i {
+    width: 30px;
+    font-size: 30px;
+    line-height: 1;
+    text-align: center;
+}
+
+.post-tags a:hover,
+.terms-tags a:hover {
+    border-color: var(--accent);
+    color: var(--accent-readable);
+}
